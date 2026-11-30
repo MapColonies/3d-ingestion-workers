@@ -75,4 +75,4 @@ jobs:
       - name: Helm lint
         uses: MapColonies/shared-workflows/actions/helm-lint@helm-lint-v1
         with:
-          chartDirs: helm
+          chartDirs: helm,helm/worker-lib

@@ -1,9 +1,9 @@
-{{- $tracingUrl := include "3d-ingestion-workers.tracingUrl" . -}}
-{{- if .Values.enabled -}}
+{{- define "worker-lib.configmap" -}}
+{{- $tracingUrl := include "worker-lib.tracingUrl" . -}}
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: {{ printf "%s-configmap" (include "3d-ingestion-workers.fullname" .) }}
+  name: {{ printf "%s-configmap" (include "worker-lib.fullname" .) }}
 data:
   LOG_LEVEL: {{ .Values.env.logLevel | quote }}
   LOG_PRETTY_PRINT_ENABLED: {{ .Values.env.logPrettyPrintEnabled | quote }}
@@ -18,4 +18,4 @@ data:
   CONFIG_OFFLINE_MODE: {{ .offlineMode | quote }}
   CONFIG_SERVER_URL: {{ .serverUrl | quote }}
   {{- end -}}
-{{- end }}
+{{- end -}}

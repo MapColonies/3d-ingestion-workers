@@ -1,19 +1,19 @@
+{{- define "worker-lib.deployment" -}}
 {{- $releaseName := .Release.Name -}}
-{{- $chartName := include "3d-ingestion-workers.name" . -}}
-{{- $cloudProviderFlavor := include "3d-ingestion-workers.cloudProviderFlavor" . -}}
-{{- $cloudProviderDockerRegistryUrl := include "3d-ingestion-workers.cloudProviderDockerRegistryUrl" . -}}
-{{- $cloudProviderImagePullSecretName := include "3d-ingestion-workers.cloudProviderImagePullSecretName" . -}}
-{{- $imageTag := include "3d-ingestion-workers.tag" . -}}
-{{- if .Values.enabled -}}
+{{- $chartName := include "worker-lib.name" . -}}
+{{- $cloudProviderFlavor := include "worker-lib.cloudProviderFlavor" . -}}
+{{- $cloudProviderDockerRegistryUrl := include "worker-lib.cloudProviderDockerRegistryUrl" . -}}
+{{- $cloudProviderImagePullSecretName := include "worker-lib.cloudProviderImagePullSecretName" . -}}
+{{- $imageTag := include "worker-lib.tag" . -}}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ printf "%s-deployment" (include "3d-ingestion-workers.fullname" .) }}
+  name: {{ printf "%s-deployment" (include "worker-lib.fullname" .) }}
   labels:
     app: {{ $chartName }}
     component: {{ $chartName }}
     release: {{ $releaseName }}
-    {{- include "3d-ingestion-workers.labels" . | nindent 4 }}
+    {{- include "worker-lib.labels" . | nindent 4 }}
 spec:
   replicas: {{ .Values.replicaCount }}
   revisionHistoryLimit: {{ .Values.revisionHistoryLimit }}
@@ -22,18 +22,18 @@ spec:
       app: {{ $chartName }}
       release: {{ $releaseName }}
       run: {{ $releaseName }}-{{ $chartName }}
-      {{- include "3d-ingestion-workers.selectorLabels" . | nindent 6 }}
+      {{- include "worker-lib.selectorLabels" . | nindent 6 }}
   template:
     metadata:
       labels:
         app: {{ $chartName }}
         release: {{ $releaseName }}
         run: {{ $releaseName }}-{{ $chartName }}
-        {{- include "3d-ingestion-workers.labels" . | nindent 8 }}
+        {{- include "worker-lib.labels" . | nindent 8 }}
       annotations:
         {{ include "mclabels.annotations" . | nindent 8 }}
       {{- if .Values.resetOnConfigChange }}
-        checksum/configmap: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+        checksum/configmap: {{ include "worker-lib.configmap" . | sha256sum }}
       {{- end }}
       {{- if .Values.podAnnotations }}
       {{- toYaml .Values.podAnnotations | nindent 8 }}
@@ -80,7 +80,7 @@ spec:
             {{- end }}            
           envFrom:
             - configMapRef:
-                name: {{ printf "%s-configmap" (include "3d-ingestion-workers.fullname" .) }}
+                name: {{ printf "%s-configmap" (include "worker-lib.fullname" .) }}
           {{- if .Values.livenessProbe.enabled }}
           livenessProbe:
             initialDelaySeconds: {{ .Values.livenessProbe.initialDelaySeconds }}
@@ -114,5 +114,5 @@ spec:
         {{- end }}
         {{- if .Values.extraVolumes -}}
           {{ tpl (toYaml .Values.extraVolumes) . | nindent 8 }}
-        {{- end }}    
+        {{- end }}
 {{- end -}}

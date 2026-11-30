@@ -1,10 +1,6 @@
 apiVersion: v2
 name: 3d-ingestion-workers
-description: One 3D ingestion worker deployment per release; values pick the worker image, its Jobnik stage and its mounts
+description: Umbrella chart for the 3D ingestion workers; one dependency per stage deployment, each on its worker's chart
 type: application
 version: 0.0.0
 appVersion: 0.0.0
-dependencies:
-  - name: mclabels
-    version: 1.0.1
-    repository: oci://acrarolibotnonprod.azurecr.io/helm/infra

@@ -35,6 +35,8 @@ void runWorker<Jobs3D, Stages3D, 'validation'>({ stageType: 'validation', taskHa
 
 and its `src/instrumentation.mts` calls `await initTelemetry()`.
 
+Its `helm/` chart depends on `worker-lib` and `mclabels`; its templates are `{{ include "worker-lib.deployment" . }}` and `{{ include "worker-lib.configmap" . }}`. Add it to `helm/Chart.yaml` once per stage it runs, with `alias: <stage>` and `condition: <stage>.enabled`.
+
 ## Development
 
 ```bash

@@ -12,4 +12,6 @@ package-lock.json
 yarn.lock
 reports
 html
-helm/charts
+helm/charts/*.tgz
+apps/*/helm/charts
+apps/*/helm/Chart.lock
