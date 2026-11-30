@@ -34,7 +34,7 @@
     "@map-colonies/config": "^4.0.1",
     "@map-colonies/jobnik-sdk": "^1.0.1",
     "@map-colonies/js-logger": "^4.0.0",
-    "@map-colonies/prometheus": "^1.0.0",
+    "@map-colonies/prometheus": "^2.0.0",
     "@map-colonies/read-pkg": "^2.0.0",
     "@map-colonies/schemas": "^1.17.0",
     "@map-colonies/tracing": "^1.0.0",
