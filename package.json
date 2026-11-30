@@ -47,7 +47,7 @@
     "tsyringe": "^4.8.0"
   },
   "devDependencies": {
-    "@commitlint/cli": "^19.8.0",
+    "@commitlint/cli": "^21.2.4",
     "@faker-js/faker": "^10.1.0",
     "@map-colonies/commitlint-config": "^2.0.0",
     "@map-colonies/eslint-config": "^7.2.0",
