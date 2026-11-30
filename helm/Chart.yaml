@@ -1,9 +1,9 @@
 apiVersion: v2
-name: jobnik-worker-boilerplate
-description: A Helm chart for jobnik-worker-boilerplate service
+name: 3d-ingestion-workers
+description: One 3D ingestion worker deployment per release; values pick the worker image, its Jobnik stage and its mounts
 type: application
-version: 1.0.0
-appVersion: 1.0.0
+version: 0.0.0
+appVersion: 0.0.0
 dependencies:
   - name: mclabels
     version: 1.0.1

@@ -5,15 +5,14 @@ global:
 
 mclabels:
   component: backend
-  partOf: boilerplates
-  owner: common
+  partOf: ingestion
+  owner: 3d
   prometheus:
     enabled: true
 
 enabled: true
 replicaCount: 1
 revisionHistoryLimit: 5  # Amount of revisions we keep
-nodePort: 30030  # for minikube deployment only
 resetOnConfigChange: false
 
 nameOverride: ""
@@ -21,7 +20,7 @@ fullnameOverride: ""
 
 configManagement:
   offlineMode: false
-  name: 'jobnik-worker-boilerplate'
+  name: ''
   version: 'latest'
   serverUrl: 'http://localhost:8080/api'
 
@@ -49,8 +48,6 @@ extraEnvVars: []
 
 command: []
 args: []
-# command: [ "/bin/sh", "-c", "--" ]
-# args: [ "while true; do sleep infinity; done;" ]
 
 sidecars: []
 
@@ -64,13 +61,13 @@ caPath: '/usr/local/share/ca-certificates'
 caKey: 'ca.crt'
 
 image:
-  repository: jobnik-worker-boilerplate
+  repository: ''
   # If commented, appVersion will be taken. See: _helpers.tpl
   # tag: 'latest'
   pullPolicy: IfNotPresent
 
 env:
-  port: 8080
+  targetPort: 8080
   logLevel: info
   logPrettyPrintEnabled: false
   tracing:

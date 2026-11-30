@@ -1,67 +1,78 @@
 name: pull_request
 
-on: pull_request
+on: [pull_request, workflow_dispatch]
 
 permissions:
   contents: read
   pull-requests: read
 
+env:
+  TURBO_SCM_BASE: origin/${{ github.base_ref }}
+
 jobs:
-  lint:
+  checks:
+    name: ${{ matrix.name }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - task: lint
+            name: Lint
+          - task: type-check
+            name: Type-check
     steps:
-      - name: helm-lint
-        uses: MapColonies/shared-workflows/actions/helm-lint@helm-lint-v1.0.0
-
-      - name: eslint
-        uses: MapColonies/shared-workflows/actions/eslint@eslint-v1.0.1
+      - name: Check out repository
+        uses: actions/checkout@v6
         with:
-          node_version: '24'
+          fetch-depth: 0
+          filter: 'blob:none'
 
-  security:
+      - name: Init nodejs
+        uses: ./.github/actions/init-pnpm
+
+      - name: Run ${{ matrix.name }}
+        run: pnpm exec turbo run ${{ matrix.task }} --affected
+
+  format:
+    name: Format
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@master
-      - name: Run Snyk to check for vulnerabilities
-        uses: snyk/actions/node@master
-        continue-on-error: true
-        env:
-          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Init nodejs
+        uses: ./.github/actions/init-pnpm
+
+      - name: Check formatting
+        run: pnpm run format
 
   tests:
     name: Run Tests
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        node: [24.x]
     steps:
-      - name: Check out Git repository
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v1
+      - name: Check out repository
+        uses: actions/checkout@v6
         with:
-          node-version: ${{ matrix.node }}
+          fetch-depth: 0
+          filter: 'blob:none'
 
-      - name: Install Node.js dependencies
-        run: npm ci
+      - name: Init nodejs
+        uses: ./.github/actions/init-pnpm
 
       - name: Run tests
-        run: npm run test
+        run: pnpm exec turbo run test --affected
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Test Reporters Node-${{ matrix.node }}
-          path: reports/**
-
-  build_docker_image:
+  helm-lint:
+    name: Helm lint
     runs-on: ubuntu-latest
     steps:
-      - name: Build Docker Image
-        uses: MapColonies/shared-workflows/actions/build-docker@build-docker-v1.1.0
+      - name: Check out repository
+        uses: actions/checkout@v6
         with:
-          # Example:
-          # domain: infra
-          domain: domain
-          registry: ${{ secrets.ACR_URL }}
-          tag: pr-${{ github.event.number }}
+          fetch-depth: 0
+
+      - name: Helm lint
+        uses: MapColonies/shared-workflows/actions/helm-lint@helm-lint-v1
+        with:
+          chartDirs: helm

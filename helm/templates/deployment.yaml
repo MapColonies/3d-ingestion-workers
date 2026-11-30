@@ -1,19 +1,19 @@
 {{- $releaseName := .Release.Name -}}
-{{- $chartName := include "jobnik-worker-boilerplate.name" . -}}
-{{- $cloudProviderFlavor := include "jobnik-worker-boilerplate.cloudProviderFlavor" . -}}
-{{- $cloudProviderDockerRegistryUrl := include "jobnik-worker-boilerplate.cloudProviderDockerRegistryUrl" . -}}
-{{- $cloudProviderImagePullSecretName := include "jobnik-worker-boilerplate.cloudProviderImagePullSecretName" . -}}
-{{- $imageTag := include "jobnik-worker-boilerplate.tag" . -}}
+{{- $chartName := include "3d-ingestion-workers.name" . -}}
+{{- $cloudProviderFlavor := include "3d-ingestion-workers.cloudProviderFlavor" . -}}
+{{- $cloudProviderDockerRegistryUrl := include "3d-ingestion-workers.cloudProviderDockerRegistryUrl" . -}}
+{{- $cloudProviderImagePullSecretName := include "3d-ingestion-workers.cloudProviderImagePullSecretName" . -}}
+{{- $imageTag := include "3d-ingestion-workers.tag" . -}}
 {{- if .Values.enabled -}}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ printf "%s-deployment" (include "jobnik-worker-boilerplate.fullname" .) }}
+  name: {{ printf "%s-deployment" (include "3d-ingestion-workers.fullname" .) }}
   labels:
     app: {{ $chartName }}
     component: {{ $chartName }}
     release: {{ $releaseName }}
-    {{- include "jobnik-worker-boilerplate.labels" . | nindent 4 }}
+    {{- include "3d-ingestion-workers.labels" . | nindent 4 }}
 spec:
   replicas: {{ .Values.replicaCount }}
   revisionHistoryLimit: {{ .Values.revisionHistoryLimit }}
@@ -22,14 +22,14 @@ spec:
       app: {{ $chartName }}
       release: {{ $releaseName }}
       run: {{ $releaseName }}-{{ $chartName }}
-      {{- include "jobnik-worker-boilerplate.selectorLabels" . | nindent 6 }}
+      {{- include "3d-ingestion-workers.selectorLabels" . | nindent 6 }}
   template:
     metadata:
       labels:
         app: {{ $chartName }}
         release: {{ $releaseName }}
         run: {{ $releaseName }}-{{ $chartName }}
-        {{- include "jobnik-worker-boilerplate.labels" . | nindent 8 }}
+        {{- include "3d-ingestion-workers.labels" . | nindent 8 }}
       annotations:
         {{ include "mclabels.annotations" . | nindent 8 }}
       {{- if .Values.resetOnConfigChange }}
@@ -80,7 +80,7 @@ spec:
             {{- end }}            
           envFrom:
             - configMapRef:
-                name: {{ printf "%s-configmap" (include "jobnik-worker-boilerplate.fullname" .) }}
+                name: {{ printf "%s-configmap" (include "3d-ingestion-workers.fullname" .) }}
           {{- if .Values.livenessProbe.enabled }}
           livenessProbe:
             initialDelaySeconds: {{ .Values.livenessProbe.initialDelaySeconds }}

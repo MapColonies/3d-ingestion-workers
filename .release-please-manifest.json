@@ -1,1 +1,4 @@
-{}
+{
+  ".": "0.0.0",
+  "packages/worker-common": "0.0.0"
+}

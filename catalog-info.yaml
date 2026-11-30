@@ -1,18 +1,17 @@
 apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:
-  name: jobnik-worker-boilerplate
-  description: A boilerplate github repo for a nodejs worker service
+  name: 3d-ingestion-workers
+  description: Jobnik workers for the 3D ingestion and delete jobs
   annotations:
-    github.com/project-slug: MapColonies/jobnik-worker-boilerplate
+    github.com/project-slug: MapColonies/3d-ingestion-workers
   tags:
     - nodejs
     - typescript
-    - expressjs
-    - boilerplate
     - worker
+    - jobnik
 spec:
   type: service
-  lifecycle: production
-  owner: DevInfra
-  system: boilerplate
+  lifecycle: experimental
+  owner: 3d
+  system: 3d-ingestion

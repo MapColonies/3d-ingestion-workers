@@ -1,26 +1,44 @@
 {
   "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
-  "release-type": "node",
-  "include-component-in-tag": false,
+  "changelog-sections": [
+    { "section": "🎉 Features", "type": "feat" },
+    { "section": "🐛 Bug Fixes", "type": "fix" },
+    { "section": "⚡ Performance Improvements", "type": "perf" },
+    { "section": "Helm Changes", "type": "helm" },
+    { "section": "🔗 Dependencies", "type": "deps" },
+    { "section": "🔗 Dev Dependencies", "type": "devdeps", "hidden": true },
+    { "section": "📝 Documentation", "type": "docs" },
+    { "section": "🏗️ Build System", "type": "build", "hidden": true },
+    { "section": "🤖 Continuous Integration", "type": "ci", "hidden": true },
+    { "section": "🔧 Miscellaneous Chores", "type": "chore", "hidden": true },
+    { "section": "⏪ Reverts", "type": "revert" },
+    { "section": "✅ Tests", "type": "test", "hidden": true },
+    { "section": "💄 Style", "type": "style", "hidden": true },
+    { "section": "♻️ Code Refactoring", "type": "refactor", "hidden": true }
+  ],
+  "draft-pull-request": false,
+  "include-v-in-tag": true,
+  "pull-request-title-pattern": "chore(release): ${component} ${version}",
+  "component-no-space": true,
+  "plugins": [
+    {
+      "type": "linked-versions",
+      "groupName": "3d-ingestion-workers",
+      "components": ["3d-ingestion-workers", "worker-common"]
+    }
+  ],
   "packages": {
     ".": {
+      "release-type": "node",
+      "component": "3d-ingestion-workers",
       "extra-files": [
-        {
-          "type": "yaml",
-          "path": "helm/Chart.yaml",
-          "jsonpath": "$.version"
-        },
-        {
-          "type": "yaml",
-          "path": "helm/Chart.yaml",
-          "jsonpath": "$.appVersion"
-        },
-        {
-          "type": "yaml",
-          "path": "openapi3.yaml",
-          "jsonpath": "$.info.version"
-        }
+        { "type": "yaml", "path": "helm/Chart.yaml", "jsonpath": "$.version" },
+        { "type": "yaml", "path": "helm/Chart.yaml", "jsonpath": "$.appVersion" }
       ]
+    },
+    "packages/worker-common": {
+      "release-type": "node",
+      "component": "worker-common"
     }
   }
 }
