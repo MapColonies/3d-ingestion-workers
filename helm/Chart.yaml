@@ -2,5 +2,5 @@ apiVersion: v2
 name: 3d-ingestion-workers
 description: Umbrella chart for the 3D ingestion workers; one dependency per stage deployment, each on its worker's chart
 type: application
-version: 0.0.0
-appVersion: 0.0.0
+version: 0.0.0 # x-release-please-version
+appVersion: 0.0.0 # x-release-please-version

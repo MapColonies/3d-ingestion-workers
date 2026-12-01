@@ -37,6 +37,10 @@ and its `src/instrumentation.mts` calls `await initTelemetry()`.
 
 Its `helm/` chart depends on `worker-lib` and `mclabels`; its templates are `{{ include "worker-lib.deployment" . }}` and `{{ include "worker-lib.configmap" . }}`. Add it to `helm/Chart.yaml` once per stage it runs, with `alias: <stage>` and `condition: <stage>.enabled`.
 
+## Releases
+
+One version for the whole repo, like StaleMate: release-please bumps every `package.json` and chart (lines marked `x-release-please-version`) together and tags `vX.Y.Z`; that tag builds every image as `v<version>` and pushes the umbrella chart. A new app adds its `package.json` and `helm/Chart.yaml` to `extra-files` in `release-please-config.json`.
+
 ## Development
 
 ```bash

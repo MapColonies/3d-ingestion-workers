@@ -1,44 +1,92 @@
 {
   "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
   "changelog-sections": [
-    { "section": "🎉 Features", "type": "feat" },
-    { "section": "🐛 Bug Fixes", "type": "fix" },
-    { "section": "⚡ Performance Improvements", "type": "perf" },
-    { "section": "Helm Changes", "type": "helm" },
-    { "section": "🔗 Dependencies", "type": "deps" },
-    { "section": "🔗 Dev Dependencies", "type": "devdeps", "hidden": true },
-    { "section": "📝 Documentation", "type": "docs" },
-    { "section": "🏗️ Build System", "type": "build", "hidden": true },
-    { "section": "🤖 Continuous Integration", "type": "ci", "hidden": true },
-    { "section": "🔧 Miscellaneous Chores", "type": "chore", "hidden": true },
-    { "section": "⏪ Reverts", "type": "revert" },
-    { "section": "✅ Tests", "type": "test", "hidden": true },
-    { "section": "💄 Style", "type": "style", "hidden": true },
-    { "section": "♻️ Code Refactoring", "type": "refactor", "hidden": true }
+    {
+      "section": "\ud83c\udf89 Features",
+      "type": "feat"
+    },
+    {
+      "section": "\ud83d\udc1b Bug Fixes",
+      "type": "fix"
+    },
+    {
+      "section": "\u26a1 Performance Improvements",
+      "type": "perf"
+    },
+    {
+      "section": "Helm Changes",
+      "type": "helm"
+    },
+    {
+      "section": "\ud83d\udd17 Dependencies",
+      "type": "deps"
+    },
+    {
+      "section": "\ud83d\udd17 Dev Dependencies",
+      "type": "devdeps",
+      "hidden": true
+    },
+    {
+      "section": "\ud83d\udcdd Documentation",
+      "type": "docs"
+    },
+    {
+      "section": "\ud83c\udfd7\ufe0f Build System",
+      "type": "build",
+      "hidden": true
+    },
+    {
+      "section": "\ud83e\udd16 Continuous Integration",
+      "type": "ci",
+      "hidden": true
+    },
+    {
+      "section": "\ud83d\udd27 Miscellaneous Chores",
+      "type": "chore",
+      "hidden": true
+    },
+    {
+      "section": "\u23ea Reverts",
+      "type": "revert"
+    },
+    {
+      "section": "\u2705 Tests",
+      "type": "test",
+      "hidden": true
+    },
+    {
+      "section": "\ud83d\udc84 Style",
+      "type": "style",
+      "hidden": true
+    },
+    {
+      "section": "\u267b\ufe0f Code Refactoring",
+      "type": "refactor",
+      "hidden": true
+    }
   ],
   "draft-pull-request": false,
   "include-v-in-tag": true,
-  "pull-request-title-pattern": "chore(release): ${component} ${version}",
-  "component-no-space": true,
-  "plugins": [
-    {
-      "type": "linked-versions",
-      "groupName": "3d-ingestion-workers",
-      "components": ["3d-ingestion-workers", "worker-common"]
-    }
-  ],
+  "include-component-in-tag": false,
+  "pull-request-title-pattern": "chore(global): release${component} ${version}",
   "packages": {
     ".": {
       "release-type": "node",
-      "component": "3d-ingestion-workers",
       "extra-files": [
-        { "type": "yaml", "path": "helm/Chart.yaml", "jsonpath": "$.version" },
-        { "type": "yaml", "path": "helm/Chart.yaml", "jsonpath": "$.appVersion" }
+        {
+          "type": "generic",
+          "path": "helm/Chart.yaml"
+        },
+        {
+          "type": "generic",
+          "path": "helm/worker-lib/Chart.yaml"
+        },
+        {
+          "type": "json",
+          "path": "packages/worker-common/package.json",
+          "jsonpath": "$.version"
+        }
       ]
-    },
-    "packages/worker-common": {
-      "release-type": "node",
-      "component": "worker-common"
     }
   }
 }
