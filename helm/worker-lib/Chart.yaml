@@ -1,0 +1,5 @@
+apiVersion: v2
+name: worker-lib
+description: Shared templates for the 3D ingestion worker charts (deployment, configmap, helpers)
+type: library
+version: 0.0.0 # x-release-please-version

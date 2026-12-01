@@ -1,10 +1,10 @@
 dist
 CHANGELOG.md
-package-lock.json
-README.md
+pnpm-lock.yaml
 node_modules
 *.html
 coverage
 helm
 reports
 .release-please-manifest.json
+dashboard.json

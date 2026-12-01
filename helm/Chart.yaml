@@ -1,10 +1,6 @@
 apiVersion: v2
-name: jobnik-worker-boilerplate
-description: A Helm chart for jobnik-worker-boilerplate service
+name: 3d-ingestion-workers
+description: Umbrella chart for the 3D ingestion workers; one dependency per stage deployment, each on its worker's chart
 type: application
-version: 1.0.0
-appVersion: 1.0.0
-dependencies:
-  - name: mclabels
-    version: 1.0.1
-    repository: oci://acrarolibotnonprod.azurecr.io/helm/infra
+version: 0.0.0 # x-release-please-version
+appVersion: 0.0.0 # x-release-please-version

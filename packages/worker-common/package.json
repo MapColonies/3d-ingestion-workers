@@ -1,0 +1,54 @@
+{
+  "name": "worker-common",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shared bootstrap for the 3D ingestion workers: config, telemetry, Jobnik worker and liveness server",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist/**/*"
+  ],
+  "scripts": {
+    "prebuild": "pnpm run clean",
+    "build": "tsc --project tsconfig.build.json",
+    "clean": "rimraf dist",
+    "lint": "eslint .",
+    "lint:fix": "eslint --fix .",
+    "type-check": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "author": "MapColonies",
+  "license": "ISC",
+  "dependencies": {
+    "@godaddy/terminus": "^4.12.1",
+    "@map-colonies/config": "catalog:",
+    "@map-colonies/jobnik-sdk": "catalog:",
+    "@map-colonies/js-logger": "catalog:",
+    "@map-colonies/prometheus": "^2.0.0",
+    "@map-colonies/read-pkg": "catalog:",
+    "@map-colonies/schemas": "catalog:",
+    "@map-colonies/tracing": "^1.0.0",
+    "@map-colonies/tracing-utils": "^3.0.0",
+    "@opentelemetry/api": "catalog:",
+    "express": "^5.1.0",
+    "prom-client": "catalog:",
+    "reflect-metadata": "catalog:",
+    "tsyringe": "catalog:"
+  },
+  "devDependencies": {
+    "@map-colonies/eslint-config": "catalog:",
+    "@map-colonies/tsconfig": "catalog:",
+    "@types/express": "^5.0.6",
+    "@types/lodash": "^4.17.28",
+    "@types/node": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "@vitest/eslint-plugin": "catalog:",
+    "eslint": "catalog:",
+    "rimraf": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

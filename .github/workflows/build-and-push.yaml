@@ -5,51 +5,81 @@ on:
     tags:
       - 'v*'
 
+permissions:
+  contents: read
+
+env:
+  DOMAIN: 3d
+
 jobs:
-  build_and_push:
+  generate-matrix:
     runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set-matrix.outputs.matrix }}
     steps:
-      - name: Artifactory Login
-        uses: MapColonies/shared-workflows/actions/artifactory-login@artifactory-login-v1.0.0
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Init nodejs
+        uses: ./.github/actions/init-pnpm
+
+      - name: Generate build matrix
+        id: set-matrix
+        shell: bash
+        run: echo "matrix=$(node scripts/generate-matrix.mjs)" >> "$GITHUB_OUTPUT"
+
+  push-docker-image:
+    runs-on: ubuntu-latest
+    needs: generate-matrix
+    if: needs.generate-matrix.outputs.matrix != '[]'
+    strategy:
+      matrix:
+        include: ${{ fromJson(needs.generate-matrix.outputs.matrix) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Login to ACR
+        uses: docker/login-action@v4
         with:
           registry: ${{ secrets.ACR_URL }}
           username: ${{ secrets.ACR_PUSH_USER }}
           password: ${{ secrets.ACR_PUSH_TOKEN }}
 
-      - name: Build Docker Image
-        id: build
-        uses: MapColonies/shared-workflows/actions/build-docker@build-docker-v1.1.0
+      - name: Build and push
+        uses: docker/build-push-action@v7
         with:
-          # Example:
-          # domain: infra
-          domain: YOUR_DOMAIN
-          registry: ${{ secrets.ACR_URL }}
+          context: .
+          file: ${{ matrix.dockerfile }}
+          build-args: |
+            APP_NAME=${{ matrix.service }}
+          push: true
+          tags: ${{ secrets.ACR_URL }}/${{ env.DOMAIN }}/${{ matrix.service }}:v${{ matrix.version }}
 
-      - name: Push Docker Image
-        uses: MapColonies/shared-workflows/actions/push-docker@push-docker-v1.0.1
-        with:
-          image_name: ${{ steps.build.outputs.docker_image_full_name }}
-          image_tag: ${{ steps.build.outputs.docker_image_tag }}
+  push-helm-package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
 
-      - name: Build and Push Helm Chart
-        uses: MapColonies/shared-workflows/actions/build-and-push-helm@build-and-push-helm-v1.0.1
-        with:
-          # Example:
-          # context: ./helm (default value)
-          # domain: infra
-          context: YOUR_CHART_PATH
-          domain: YOUR_DOMAIN
-          registry: ${{ secrets.ACR_URL }}
+      - name: Read the release version
+        id: version
+        shell: bash
+        run: echo "version=$(jq -r '.["."]' .release-please-manifest.json)" >> "$GITHUB_OUTPUT"
 
-      - name: Update Artifacts File
-        uses: MapColonies/shared-workflows/actions/update-artifacts-file@update-artifacts-file-v1.1.1
+      - name: Setup Helm
+        uses: azure/setup-helm@v4
         with:
-          # Example:
-          # domain: infra
-          # type: docker
-          domain: YOUR_DOMAIN
-          artifact_name: ${{ github.event.repository.name }}
-          artifact_tag: ${{ github.ref_name }}
-          type: YOUR_ARTIFACT_TYPE
+          version: v3.15.4
+
+      - name: Push chart to ACR
+        uses: appany/helm-oci-chart-releaser@v0.5.0
+        with:
+          name: ${{ github.event.repository.name }}
+          repository: helm/${{ env.DOMAIN }}
+          tag: ${{ steps.version.outputs.version }}
+          path: ./helm
           registry: ${{ secrets.ACR_URL }}
-          github_token: ${{ secrets.GH_PAT }}
+          registry_username: ${{ secrets.ACR_PUSH_USER }}
+          registry_password: ${{ secrets.ACR_PUSH_TOKEN }}
+          update_dependencies: 'true'
